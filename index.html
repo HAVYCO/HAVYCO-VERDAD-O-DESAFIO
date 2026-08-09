@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#12031f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HAVYCO Verdad o Reto">
+  <link rel="apple-touch-icon" href="assets/logo-havyco.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>HAVYCO Verdad o Reto +18</title>
+</head>
+<body>
+<div id="ageGate" class="age-gate">
+  <div class="age-card">
+    <img src="assets/logo-havyco.png" alt="HAVYCO">
+    <h1>HAVYCO</h1>
+    <h2>VERDAD O RETO</h2>
+    <div class="age-badge">+18</div>
+    <p>Esta aplicación está dirigida únicamente a personas adultas. Todos los retos son opcionales: cualquier jugador puede pasar sin penalización.</p>
+    <label class="confirm"><input id="ageCheck" type="checkbox"> Confirmo que soy mayor de 18 años.</label>
+    <button id="enterBtn" class="primary wide">ENTRAR</button>
+  </div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-havyco.png" alt="HAVYCO">
+      <div>
+        <h1>HAVYCO</h1>
+        <b>VERDAD O RETO +18</b>
+        <span>Diversión • Retos • Amigos</span>
+      </div>
+    </div>
+    <nav>
+      <button class="tab active" data-view="jugar">🎮 Jugar</button>
+      <button class="tab" data-view="jugadores">👥 Jugadores</button>
+      <button class="tab" data-view="historial">🕘 Historial</button>
+      <button class="tab" data-view="pro">💎 PRO</button>
+      <button class="tab" data-view="config">⚙ Ajustes</button>
+    </nav>
+    <button id="installBtn" class="install hidden">⬇ INSTALAR</button>
+  </header>
+
+  <div id="offlineBadge" class="offline hidden">📴 MODO SIN CONEXIÓN</div>
+
+  <main>
+    <section id="jugar" class="view active">
+      <div class="game-wrap">
+        <div class="level-panel panel">
+          <h2>ELIGE EL NIVEL</h2>
+          <div class="levels">
+            <button class="level active" data-level="suave"><span>💚</span><b>SUAVE</b><small>Nivel 1</small></button>
+            <button class="level" data-level="atrevido"><span>😉</span><b>ATREVIDO</b><small>Nivel 2</small></button>
+            <button class="level prolevel" data-level="hot"><span>🔥</span><b>HOT</b><small>Nivel 3 • PRO</small></button>
+            <button class="level prolevel" data-level="picante"><span>🌶️</span><b>PICANTE</b><small>Nivel 4 • PRO</small></button>
+            <button class="level prolevel" data-level="extremo"><span>😈</span><b>EXTREMO</b><small>Nivel 5 • PRO</small></button>
+          </div>
+        </div>
+
+        <div class="play-card panel">
+          <div class="turn-label">TURNO DE</div>
+          <div id="currentPlayer" class="player-name">Agrega jugadores</div>
+          <div id="levelBadge" class="level-badge">SUAVE</div>
+
+          <div id="challengeCard" class="challenge-card">
+            <div id="challengeType" class="challenge-type">¿VERDAD O RETO?</div>
+            <div id="challengeText" class="challenge-text">Elige una opción para comenzar.</div>
+          </div>
+
+          <div class="truth-dare">
+            <button id="truthBtn" class="truth">💚 VERDAD</button>
+            <button id="dareBtn" class="dare">❤️ RETO</button>
+          </div>
+
+          <div class="game-actions">
+            <button id="passBtn" class="secondary">⏭ PASAR</button>
+            <button id="nextBtn" class="primary">SIGUIENTE JUGADOR ➜</button>
+            <button id="randomBtn" class="purple">🎲 ALEATORIO</button>
+          </div>
+
+          <div class="progress"><span id="progressBar"></span></div>
+          <small id="turnCounter">Turno 0</small>
+        </div>
+
+        <aside class="side">
+          <div class="panel mini-panel">
+            <h3>PARTIDA</h3>
+            <div class="stats">
+              <div><small>Jugadores</small><strong id="playerCount">0</strong></div>
+              <div><small>Turnos</small><strong id="turnCount">0</strong></div>
+              <div><small>Pasados</small><strong id="passCount">0</strong></div>
+            </div>
+          </div>
+          <div class="panel mini-panel">
+            <h3>REGLA PRINCIPAL</h3>
+            <p>Respeto y consentimiento. Nadie está obligado a responder o realizar un reto.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="jugadores" class="view">
+      <div class="workspace split">
+        <div class="panel">
+          <h2>AGREGAR JUGADOR</h2>
+          <label>Nombre <input id="playerInput" placeholder="Ej.: Andrea"></label>
+          <button id="addPlayerBtn" class="primary wide">＋ AGREGAR</button>
+          <p class="note">Recomendado: 2 o más jugadores adultos.</p>
+        </div>
+        <div class="panel">
+          <h2>JUGADORES</h2>
+          <div id="playerList" class="list"></div>
+          <button id="shufflePlayersBtn" class="purple wide">🔀 MEZCLAR ORDEN</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="historial" class="view">
+      <div class="workspace">
+        <div class="panel">
+          <h2>HISTORIAL DE LA PARTIDA</h2>
+          <div id="historyList" class="list"></div>
+          <button id="clearHistoryBtn" class="danger">BORRAR HISTORIAL</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro" class="view">
+      <div class="workspace">
+        <div class="panel pro-panel">
+          <div class="diamond">💎</div>
+          <h2>HAVYCO VERDAD O RETO PRO</h2>
+          <p>Desbloquea Hot, Picante y Extremo, más retos y partidas sin límites.</p>
+          <div class="plans">
+            <div class="plan-card">
+              <h3>GRATIS</h3>
+              <strong>$0</strong>
+              <ul><li>Suave</li><li>Atrevido</li><li>Hasta 6 jugadores</li><li>Modo offline</li></ul>
+            </div>
+            <div class="plan-card featured">
+              <h3>PRO</h3>
+              <strong>Licencia</strong>
+              <ul><li>Todos los niveles</li><li>Jugadores ilimitados</li><li>Contenido ampliado</li><li>Modo offline</li></ul>
+            </div>
+          </div>
+          <button id="buyProBtn" class="whatsapp">💬 COMPRAR PRO POR WHATSAPP</button>
+          <div class="license-box">
+            <h3>ACTIVAR LICENCIA PRO</h3>
+            <textarea id="licenseCode" placeholder="Pega aquí tu código HVT1..."></textarea>
+            <button id="activateLicenseBtn" class="primary">ACTIVAR LICENCIA</button>
+            <div id="licenseStatus" class="license-status">Plan actual: GRATIS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="config" class="view">
+      <div class="workspace split">
+        <div class="panel">
+          <h2>SONIDO</h2>
+          <label class="toggle-row">Efectos <input id="soundToggle" type="checkbox" checked></label>
+          <label class="toggle-row">Vibración <input id="vibrateToggle" type="checkbox" checked></label>
+        </div>
+        <div class="panel">
+          <h2>PARTIDA</h2>
+          <button id="resetGameBtn" class="danger wide">REINICIAR PARTIDA</button>
+          <p class="note">Esto reinicia turnos e historial, pero conserva los jugadores.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>HAVYCO • Juega con respeto, consentimiento y diversión</footer>
+</div>
+
+<div id="iosInstallModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Instalar en iPhone</h2>
+    <ol>
+      <li>Abre esta página en Safari.</li>
+      <li>Toca Compartir.</li>
+      <li>Selecciona Agregar a Inicio.</li>
+      <li>Activa Abrir como app web y toca Agregar.</li>
+    </ol>
+    <button id="closeIosInstall" class="secondary wide">CERRAR</button>
+  </div>
+</div>
+
+<script src="license.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
